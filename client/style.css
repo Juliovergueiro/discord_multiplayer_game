@@ -1,0 +1,106 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+  background-color: #2c2f33;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: row; /* Horizontal layout */
+  justify-content: space-between;
+  align-items: stretch;
+}
+
+.sidebar {
+  width: 15%;
+  height: 100%;
+  background-color: #000000; /* Sidebar bg-black */
+  border: 1px solid #111111;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+}
+
+#user-profile {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+#user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+#user-info img {
+  border-radius: 50%;
+  width: 64px; /* Slightly larger avatar */
+  height: 64px;
+  border: 2px solid #7289da;
+}
+
+#user-info span {
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+#status {
+  font-size: 0.7rem;
+  color: #b9bbbe;
+  text-align: center;
+  padding: 0 10px;
+}
+
+#game-container {
+  flex-grow: 1; /* Take up remaining space */
+  height: 100%;
+  background-color: #f3f4f6; /* Grid bg-gray-100 */
+  overflow: hidden;
+  position: relative;
+  border-left: 2px solid #000000; /* Black borders for the grid */
+  border-right: 2px solid #000000;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  display: block;
+  background-color: #f3f4f6; /* Ensure background is visible */
+}
+
+/* Remove old UI container styles */
+#ui-container {
+  display: none;
+}
+
+#user-info {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+
+#user-info img {
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+}

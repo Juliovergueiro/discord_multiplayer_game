@@ -1,0 +1,15 @@
+name = "rpg-game-discord"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+[vars]
+VITE_DISCORD_CLIENT_ID = "1459943281503764521"
+
+# Durable Objects are required for stable multiplayer state sync
+[[durable_objects.bindings]]
+name = "ROOM_DO"
+class_name = "RoomDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomDO"]

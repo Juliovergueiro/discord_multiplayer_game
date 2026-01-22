@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval'; connect-src * ws: wss: http: https:; img-src * data: blob:; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline';" />
+    <title>Grid RPG Discord Activity v2.1.1</title>
+    <style>
+      /* Fallback style in case CSS fails to load */
+      body { background-color: #000000 !important; color: #00FF00 !important; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: monospace; }
+    </style>
+    <script>
+      // Remote Logger for Discord Debugging
+      const remoteLog = (type, message, data = null) => {
+        fetch('/api/log', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type, message, data })
+        }).catch(() => {});
+      };
+
+      window.onerror = (msg, url, line, col, error) => {
+        remoteLog('error', `${msg} at ${url}:${line}:${col}`, error ? error.stack : null);
+      };
+
+      console.log = ((orig) => (...args) => {
+        remoteLog('log', args.join(' '));
+        orig.apply(console, args);
+      })(console.log);
+
+      console.error = ((orig) => (...args) => {
+        remoteLog('error', args.join(' '));
+        orig.apply(console, args);
+      })(console.error);
+
+      remoteLog('info', 'Page initialized inside ' + (window.self !== window.top ? 'iframe' : 'top level'));
+    </script>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "@discord/embedded-app-sdk": "https://esm.sh/@discord/embedded-app-sdk"
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/index-wMKEQZVJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-66dXBGFE.css">
+  </head>
+  <body style="background-color: #2c2f33; color: white; margin: 0; padding: 0; overflow: hidden;">
+    <div id="app">
+      <div id="left-sidebar" class="sidebar">
+        <div id="user-profile">
+          <div id="user-info"></div>
+          <p id="status"></p>
+          <div id="mp-status" style="font-size: 10px; color: #ffff00; margin-top: 5px;">Multiplayer: Connecting...</div>
+        </div>
+      </div>
+      <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+      </div>
+      <div id="right-sidebar" class="sidebar">
+        <div id="debug-log" style="height: 100%; overflow-y: auto; font-family: monospace; font-size: 10px; padding: 5px; background: #000; color: #0f0; border: 1px solid #333;">
+          <div>-- DEBUG LOG --</div>
+        </div>
+        <div style="position: absolute; bottom: 10px; right: 10px; font-size: 8px; color: #555;">v2.0.0-native-ws</div>
+      </div>
+    </div>
+    <script>
+      // Global Error Handler for On-Screen Logging
+      const origConsoleError = console.error;
+      console.error = function(...args) {
+        const debugEl = document.getElementById('debug-log');
+        if (debugEl) {
+          const entry = document.createElement('div');
+          entry.style.color = '#ff4444';
+          const msg = args.map(arg => typeof arg === 'object' ? JSON.stringify(arg) : arg).join(' ');
+          entry.textContent = `[ERROR] ${msg}`;
+          debugEl.appendChild(entry);
+          debugEl.scrollTop = debugEl.scrollHeight;
+        }
+        origConsoleError.apply(console, args);
+      };
+
+      window.addEventListener('error', function(event) {
+        console.error('Global Window Error:', event.message, 'at', event.filename, ':', event.lineno);
+      });
+
+      window.addEventListener('unhandledrejection', function(event) {
+        console.error('Unhandled Promise Rejection:', event.reason);
+      });
+
+      // Specifically watch for CSP violations if possible
+      document.addEventListener('securitypolicyviolation', function(e) {
+        console.error('CSP VIOLATION:', e.blockedURI, 'Violated directive:', e.violatedDirective);
+      });
+    </script>
+  </body>
+</html>
